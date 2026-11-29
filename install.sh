@@ -184,6 +184,12 @@ if [ "$HAS_BASH" = true ] || [ "$HAS_ZSH" = true ]; then
     echo -e "  ${CHECK} Downloaded aliases"
 fi
 
+# A fresh account may have no rc file yet (macOS ships without ~/.zshrc).
+# Create the one for the active shell so the steps below configure it.
+case "$SHELL_TYPE" in
+    bash|zsh) [ -f "$HOME/.${SHELL_TYPE}rc" ] || : > "$HOME/.${SHELL_TYPE}rc" ;;
+esac
+
 # Configure bash
 if [ "$HAS_BASH" = true ] && [ -f "$HOME/.bashrc" ]; then
     if ! grep -q "/.alias/load.sh" "$HOME/.bashrc" 2>/dev/null; then
