@@ -191,6 +191,12 @@ if [ "$HAS_BASH" = true ] || [ "$HAS_ZSH" = true ]; then
     printf "      %b✓%b Downloaded aliases\n" "$GREEN" "$NC"
 fi
 
+# A fresh account may have no rc file yet (macOS ships without ~/.zshrc).
+# Create the one for the active shell so the steps below configure it.
+case "$USER_SHELL" in
+    bash|zsh) [ -f "$HOME/.${USER_SHELL}rc" ] || : > "$HOME/.${USER_SHELL}rc" ;;
+esac
+
 # =============================================================================
 # Configure bash
 # =============================================================================
