@@ -13,9 +13,7 @@ permissions:
 jobs:
   lint:
     name: Lint Shell Scripts
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -35,9 +33,7 @@ jobs:
 
   syntax-check:
     name: Syntax Check
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -66,9 +62,7 @@ jobs:
 
   test-functional:
     name: Functional Tests
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -443,18 +437,16 @@ jobs:
 
   test-install:
     name: Test Install (${{ matrix.os }})
-    runs-on:
-      group: Default
-      labels: ${{ matrix.labels }}
+    runs-on: ${{ matrix.runs_on }}
     strategy:
       matrix:
         include:
           - os: linux
-            labels: [self-hosted, Linux, ARM64, mac-server]
+            runs_on: ubuntu-24.04-arm
           - os: macos
-            labels: [self-hosted, macOS, ARM64, mac-server]
+            runs_on: macos-26
           - os: windows
-            labels: [self-hosted, Windows, ARM64, mac-server]
+            runs_on: windows-11-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -542,9 +534,7 @@ jobs:
 
   test-install-fish:
     name: Test Install (fish shell)
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -596,9 +586,7 @@ jobs:
 
   test-uninstall:
     name: Test Uninstall
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -618,9 +606,7 @@ jobs:
   release:
     name: Create Release
     needs: [lint, syntax-check, test-functional, test-install, test-install-fish, test-uninstall]
-    runs-on:
-      group: Default
-      labels: [self-hosted, Linux, ARM64, mac-server]
+    runs-on: ubuntu-24.04-arm
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
       - name: Checkout
